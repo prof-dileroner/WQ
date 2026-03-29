@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Is the Moon Guilty? - WebQuest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .animate-fadeIn {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .cursor-zoom-in { cursor: zoom-in; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 min-h-screen">
+
+    <!-- Mobile Header -->
+    <div class="lg:hidden bg-slate-900 text-white p-4 flex justify-between items-center shadow-md sticky top-0 z-50">
+        <h1 class="text-xl font-bold flex items-center">
+            <i data-feather="anchor" class="w-5 h-5 mr-2"></i>
+            Is the Moon Guilty?
+        </h1>
+        <button onclick="toggleMenu()" class="p-2 text-white hover:text-slate-300 transition-colors">
+            <i data-feather="menu" id="menu-icon"></i>
+        </button>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="flex flex-col lg:flex-row min-h-screen max-w-7xl mx-auto shadow-2xl bg-white overflow-hidden">
+        
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="hidden lg:block lg:w-64 bg-slate-900 text-slate-300 flex-shrink-0 transition-all duration-300">
+            <div class="p-6 border-b border-slate-800 hidden lg:block">
+                <h1 class="text-2xl font-bold text-white flex items-center">
+                    <i data-feather="anchor" class="w-6 h-6 mr-3 text-blue-400"></i>
+                    WebQuest
+                </h1>
+                <p class="text-sm text-slate-400 mt-2">Is the Moon Guilty?</p>
+            </div>
+            
+            <div class="p-4 space-y-2" id="nav-buttons">
+                <button onclick="switchTab('introduction')" id="btn-introduction" class="nav-btn w-full flex items-center px-4 py-3 rounded-lg transition-all duration-200 bg-blue-600 text-white shadow-lg translate-x-1">
+                    <i data-feather="book-open" class="w-4 h-4 mr-2"></i>
+                    <span class="font-medium">Introduction</span>
+                </button>
+                <button onclick="switchTab('task')" id="btn-task" class="nav-btn w-full flex items-center px-4 py-3 rounded-lg transition-all duration-200 hover:bg-slate-800 hover:text-white">
+                    <i data-feather="search" class="w-4 h-4 mr-2"></i>
+                    <span class="font-medium">Task</span>
+                </button>
+                <button onclick="switchTab('process')" id="btn-process" class="nav-btn w-full flex items-center px-4 py-3 rounded-lg transition-all duration-200 hover:bg-slate-800 hover:text-white">
+                    <i data-feather="activity" class="w-4 h-4 mr-2"></i>
+                    <span class="font-medium">Process</span>
+                </button>
+                <button onclick="switchTab('evaluation')" id="btn-evaluation" class="nav-btn w-full flex items-center px-4 py-3 rounded-lg transition-all duration-200 hover:bg-slate-800 hover:text-white">
+                    <i data-feather="clipboard" class="w-4 h-4 mr-2"></i>
+                    <span class="font-medium">Evaluation</span>
+                </button>
+                <button onclick="switchTab('conclusion')" id="btn-conclusion" class="nav-btn w-full flex items-center px-4 py-3 rounded-lg transition-all duration-200 hover:bg-slate-800 hover:text-white">
+                    <i data-feather="check-circle" class="w-4 h-4 mr-2"></i>
+                    <span class="font-medium">Conclusion</span>
+                </button>
+                <button onclick="switchTab('credits')" id="btn-credits" class="nav-btn w-full flex items-center px-4 py-3 rounded-lg transition-all duration-200 hover:bg-slate-800 hover:text-white">
+                    <i data-feather="award" class="w-4 h-4 mr-2"></i>
+                    <span class="font-medium">Credits</span>
+                </button>
+            </div>
+
+            <div class="p-6 mt-auto hidden lg:block">
+                <div class="text-xs text-slate-500 text-center">
+                    WebQuest Project
+                </div>
+            </div>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="flex-1 bg-slate-50 overflow-y-auto">
+            <div class="p-4 md:p-8 lg:p-12 max-w-5xl mx-auto">
+                
+                <!-- Introduction Section -->
+                <div id="section-introduction" class="content-section active space-y-6 animate-fadeIn">
+                    <h2 class="text-3xl font-bold text-slate-800 border-b pb-4 border-slate-200">Introduction</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                        <div class="bg-slate-100 rounded-lg p-4 flex flex-col items-center justify-center border border-slate-200">
+                            <img src="https://lh3.googleusercontent.com/d/1j6OvYBhRKlI9RQNycHe_7H-kezFCJO6f" alt="Low tide, Juneau, Alaska" class="w-full h-auto rounded shadow-sm mb-2" onerror="showFallback(this)">
+                            <div class="hidden flex-col items-center justify-center bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 p-8 rounded-lg min-h-[200px] w-full">
+                                <i data-feather="image" class="w-8 h-8 mb-2"></i>
+                                <span class="text-sm font-medium">Image not loading</span>
+                            </div>
+                            <p class="text-slate-700 font-medium italic mt-2">"Low tide, Juneau, Alaska"</p>
+                        </div>
+                        <div class="bg-slate-100 rounded-lg p-4 flex flex-col items-center justify-center border border-slate-200">
+                            <img src="https://lh3.googleusercontent.com/d/1Ay43YryPRJMoAB8BqYEnJrc-HVece9yQ" alt="High tide, Juneau, Alaska" class="w-full h-auto rounded shadow-sm mb-2" onerror="showFallback(this)">
+                            <div class="hidden flex-col items-center justify-center bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 p-8 rounded-lg min-h-[200px] w-full">
+                                <i data-feather="image" class="w-8 h-8 mb-2"></i>
+                                <span class="text-sm font-medium">Image not loading</span>
+                            </div>
+                            <p class="text-slate-700 font-medium italic mt-2">"High tide, Juneau, Alaska"</p>
+                        </div>
+                    </div>
+
+                    <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <p class="mb-4">
+                            "OK, here's the deal." The gruff inspector snarled as he spoke to your team of detectives. "For a long time people have been blaming things on the moon! People claim to be crazy because of it, lovers claim to be under its spell, and even hospitals blame the full moon for loaded emergency rooms."
+                        </p>
+                        <p class="mb-4">
+                            "Yeah!" one of the newer members of your team replied flippantly, "So what's new?"
+                        </p>
+                        <p class="mb-4">
+                            The rest of your team let out a low sigh. Now the whole team was in for it!
+                        </p>
+                        <p class="mb-4">
+                            "I'll tell you what's new, Mr. Smartypants," the inspector glowered at each of you slowly, "Now some nutcase has brought charges against the moon for causing the tides! And, it’s your job to bring me proof one way or another!"
+                        </p>
+                        <p class="mb-4">
+                            The inspector turned back toward his desk and we thought he was through. He wasn't! He turned back to your team, pointed his finger at you and said, "And you only have one hour to solve the case. Now get started!"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Task Section -->
+                <div id="section-task" class="content-section space-y-6 animate-fadeIn">
+                    <h2 class="text-3xl font-bold text-slate-800 border-b pb-4 border-slate-200">Task</h2>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 prose prose-lg max-w-none text-slate-700">
+                        <p class="mb-6">
+                            At the end of this activity, working as a group, you will submit a report written as a Word document to the inspector, answering two questions:
+                        </p>
+                        
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mb-6">
+                            <ol class="list-decimal pl-5 space-y-4">
+                                <li class="font-medium text-slate-800">
+                                    Can you find a pattern convincing the jury that the moon is responsible for the tides? You need to build your argument using specific data and analyses.
+                                </li>
+                                <li class="font-medium text-slate-800">
+                                    If the moon is guilty, does it have an accomplice contributing to causing the tides? How did you arrive at this conclusion? Explain your reasoning clearly in your report.
+                                </li>
+                            </ol>
+                        </div>
+
+                        <p class="font-medium text-slate-800">
+                            You should also be ready to present your report. Plan a 5-minute presentation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Process Section -->
+                <div id="section-process" class="content-section space-y-8 animate-fadeIn">
+                    <h2 class="text-3xl font-bold text-slate-800 border-b pb-4 border-slate-200">Process</h2>
+                    
+                    <div class="space-y-8">
+                        <!-- Step 1 -->
+                        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                                <span class="bg-blue-100 text-blue-800 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                                Investigate tide levels
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                Tides are the rising and falling of the sea. During high tide, the water is deeper and comes further onto the beach. During low tide, the water is shallower and does not come as far onto the beach.
+                            </p>
+                            <p class="text-slate-700 mb-6">
+                                If you are going to collect evidence against the moon, first you will need the following information: a record of tide levels for a calendar month from different locations.
+                            </p>
+                            <p class="text-slate-700 mb-4 font-semibold">Consider the following tide data for two locations:</p>
+                            
+                            <div class="space-y-8 mb-8">
+                                <div class="border rounded-lg p-6 bg-slate-50 shadow-sm">
+                                    <h4 class="text-xl font-bold text-center text-slate-800 mb-4">Kings Point, NY, USA</h4>
+                                    <a href="https://lh3.googleusercontent.com/d/139aqexdy6FweqZYMxIDKpbYE6TZ2bZmO" target="_blank" rel="noopener noreferrer" class="block relative group cursor-zoom-in" title="Click to view full size">
+                                        <img src="https://lh3.googleusercontent.com/d/139aqexdy6FweqZYMxIDKpbYE6TZ2bZmO" alt="Kings Point, NY Tide Data Chart" class="w-full h-auto rounded-lg border border-slate-200 bg-white shadow-sm" onerror="showFallback(this)">
+                                        <div class="hidden flex-col items-center justify-center bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 p-8 rounded-lg min-h-[200px] w-full">
+                                            <i data-feather="image" class="w-8 h-8 mb-2"></i><span class="text-sm font-medium">Image not loading</span>
+                                        </div>
+                                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-200 rounded-lg flex items-center justify-center">
+                                            <div class="bg-white/90 text-slate-700 px-4 py-2 rounded-full text-sm font-medium shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 transform translate-y-2 group-hover:translate-y-0 flex items-center gap-2">
+                                                <i data-feather="zoom-in" class="w-4 h-4"></i> View Full Size
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="border rounded-lg p-6 bg-slate-50 shadow-sm">
+                                    <h4 class="text-xl font-bold text-center text-slate-800 mb-4">Pearl Harbor, HI</h4>
+                                    <a href="https://lh3.googleusercontent.com/d/15XC-fYpy3u0e2YbMqgJxvSDRLK-W-Ypd" target="_blank" rel="noopener noreferrer" class="block relative group cursor-zoom-in" title="Click to view full size">
+                                        <img src="https://lh3.googleusercontent.com/d/15XC-fYpy3u0e2YbMqgJxvSDRLK-W-Ypd" alt="Pearl Harbor, HI Tide Data Chart" class="w-full h-auto rounded-lg border border-slate-200 bg-white shadow-sm" onerror="showFallback(this)">
+                                        <div class="hidden flex-col items-center justify-center bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 p-8 rounded-lg min-h-[200px] w-full">
+                                            <i data-feather="image" class="w-8 h-8 mb-2"></i><span class="text-sm font-medium">Image not loading</span>
+                                        </div>
+                                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-200 rounded-lg flex items-center justify-center">
+                                            <div class="bg-white/90 text-slate-700 px-4 py-2 rounded-full text-sm font-medium shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 transform translate-y-2 group-hover:translate-y-0 flex items-center gap-2">
+                                                <i data-feather="zoom-in" class="w-4 h-4"></i> View Full Size
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Step 2 -->
+                        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                                <span class="bg-blue-100 text-blue-800 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                                Analyze tide levels
+                            </h3>
+                            <p class="text-slate-700">
+                                Now, examine the data to discover patterns. Notice that each day has at least three tide heights listed, and most have four. Can you notice any patterns?
+                            </p>
+                        </section>
+
+                        <!-- Step 3 -->
+                        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                                <span class="bg-blue-100 text-blue-800 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                                Check out moon phases
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                Now that you have your tide data and some plots, you can start investigating moon phases.
+                                You may access the moon phase information for the same calendar month using the following website:
+                            </p>
+                            <div class="mb-6 p-4 bg-blue-50 rounded text-center">
+                                <a href="https://starwalk.space/en/moon-calendar" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold underline cursor-pointer hover:text-blue-800">
+                                    Moon phase’s calendar
+                                </a>
+                            </div>
+                            <p class="text-slate-700">
+                                Compare the tide data with the moon phase data. If you think you see a pattern at one location, try to verify the identical pattern at the other sites (or talk to other groups).
+                            </p>
+                        </section>
+
+                        <!-- Step 4 -->
+                        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                                <span class="bg-blue-100 text-blue-800 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">4</span>
+                                Write up your report
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                Now that you have investigated tide data and moon data, you should be ready to write up your report. Your group must reach a consensus on this, or you will never be able to convince the jury.
+                            </p>
+                            <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-100 mb-4">
+                                <p class="font-semibold text-yellow-800 mb-2">Remember, in your report, you need to answer two questions:</p>
+                                <ol class="list-decimal pl-5 space-y-2 text-yellow-900">
+                                    <li>Is there a pattern that will convince the jury that the moon is responsible for the tides? Use your data and analyses to make an argument.</li>
+                                    <li>If the moon is guilty, does it have an accomplice that contributes to causing the tides? How did you arrive at this conclusion? Consider the positions of the moon, Earth, and other celestial bodies when trying to explain your findings.</li>
+                                </ol>
+                            </div>
+                            <p class="text-slate-700 mb-4">
+                                Your report to the inspector should include very clear support for both of the questions. Your report should also make use of images, tables, or graphs appropriately.
+                            </p>
+                            <div class="mb-6">
+                                <p class="text-slate-700 mb-3">
+                                    Presenting an argument requires using a certain format. For that, you should write your report by filling out this document:
+                                </p>
+                                <a href="https://docs.google.com/document/d/1FETrlItiSdhzDWZjCMxVv8vdQDFZLCpj/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium shadow-sm group">
+                                    <i data-feather="file-text" class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform"></i>
+                                    Open Moon Report Template
+                                </a>
+                            </div>
+                            <p class="text-slate-600 italic border-t pt-4">
+                                Uh oh... I hear the Inspector calling. I think he is ready for his report.
+                            </p>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Evaluation Section -->
+                <div id="section-evaluation" class="content-section space-y-6 animate-fadeIn">
+                    <h2 class="text-3xl font-bold text-slate-800 border-b pb-4 border-slate-200">Evaluation</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <p class="mb-6 text-slate-700">
+                            Members of the group will share a common grade. This grade will be based on:
+                        </p>
+                        <ul class="list-disc pl-6 mb-8 text-slate-700 space-y-2">
+                            <li>the extent to which each group member participated in this project,</li>
+                            <li>the quality of support for your "guilty" or "not guilty" verdict and identifying an accomplice,</li>
+                            <li>the quality of your presentation.</li>
+                        </ul>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left border-collapse min-w-[600px]">
+                                <thead class="text-xs text-white uppercase bg-slate-700">
+                                    <tr>
+                                        <th class="px-6 py-4 rounded-tl-lg">Criteria</th>
+                                        <th class="px-6 py-4 bg-slate-600">Low Tide (Beginning) 1</th>
+                                        <th class="px-6 py-4 bg-slate-500">Sea Level (Developing) 2</th>
+                                        <th class="px-6 py-4 bg-slate-400 rounded-tr-lg">High Tide (Accomplished) 3</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-slate-700">
+                                    <tr class="bg-white border-b hover:bg-slate-50">
+                                        <td class="px-6 py-4 font-semibold">Group Participation</td>
+                                        <td class="px-6 py-4 border-l">Most of the work on this project was done by one group member.</td>
+                                        <td class="px-6 py-4 border-l">The group was not able to coordinate among its members.</td>
+                                        <td class="px-6 py-4 border-l">All members of the group contributed to this project and coordinated well.</td>
+                                    </tr>
+                                    <tr class="bg-slate-50 border-b hover:bg-slate-100">
+                                        <td class="px-6 py-4 font-semibold">Quality of Support</td>
+                                        <td class="px-6 py-4 border-l">The group offered no support for their "guilty" or "not guilty" decision. The group did not identify an accomplice either.</td>
+                                        <td class="px-6 py-4 border-l">The group identified a pattern to justify a "guilty" or "not guilty" decision, but did not explain it well. They did not find out if an accomplice was involved.</td>
+                                        <td class="px-6 py-4 border-l">The group offered a data pattern that supported their "guilty" or "not guilty" decision regarding the moon and identified an accomplice by providing a reasonable explanation.</td>
+                                    </tr>
+                                    <tr class="bg-white hover:bg-slate-50">
+                                        <td class="px-6 py-4 font-semibold">Quality of Presentation</td>
+                                        <td class="px-6 py-4 border-l">The group presentation was more style than substance. More emphasis was given to visuals with no content.</td>
+                                        <td class="px-6 py-4 border-l">The group did a good job of presenting an argument to support a "guilty" or "not guilty" verdict. However, the use of visual elements was missing.</td>
+                                        <td class="px-6 py-4 border-l">The group presentation had appropriate visual elements and did a thorough job of presenting an argument to support a "guilty" or "not guilty" verdict and presenting an accomplice.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conclusion Section -->
+                <div id="section-conclusion" class="content-section space-y-6 animate-fadeIn">
+                    <h2 class="text-3xl font-bold text-slate-800 border-b pb-4 border-slate-200">Conclusion</h2>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 prose prose-lg max-w-none text-slate-700 leading-relaxed">
+                        <p class="mb-4">
+                            By this time, you should have reached a decision supported by data. There is a guilty party and an accomplice was involved. However, the verdict is sealed and I am not allowed to reveal it to you. You must hope that your investigation into this matter was detailed enough to support a correct verdict.
+                        </p>
+                        <p class="mb-4">
+                            Are you frustrated by that? Don't be, that is the nature of science. No expert's word is more important than conclusions which you reach supported by sound data. Just because you don't receive a paycheck from some scientific foundation does not mean that you cannot do the work of a scientist.
+                        </p>
+                        <p class="mb-6">
+                            What next? Find another project. Question the accepted viewpoint and see if the data you find offers support for your position or not.
+                        </p>
+                        
+                        <div class="bg-slate-50 p-6 rounded-lg border-l-4 border-slate-400 mb-6 italic text-slate-600">
+                            As many prominent "experts" in science have observed, no amount of experiments proves anything "beyond a doubt," and only one well-constructed experiment is required to disprove long accepted scientific dogma.
+                        </div>
+
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h4 class="font-bold text-blue-900 mb-2">If you solved the mystery and want to learn more:</h4>
+                            <p class="text-blue-800">
+                                Try to explain why there are (usually) two high tides and two low tides recorded each day?
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credits Section -->
+                <div id="section-credits" class="content-section space-y-6 animate-fadeIn">
+                    <h2 class="text-3xl font-bold text-slate-800 border-b pb-4 border-slate-200">Credits</h2>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 text-slate-700">
+                        <p class="mb-4 text-lg">
+                            This webquest is adapted from Bill Byles’ <span class="italic font-semibold">King of Tides</span> webquest.
+                        </p>
+                        <p class="text-lg">
+                            Pictures from: <span class="font-semibold">Daniel Cornwall at Alaskan Librarian.</span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="bg-white p-6 text-center text-slate-400 text-sm border-t border-slate-100">
+                &copy; Is the Moon Guilty? WebQuest
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scripts for Logic and Icons -->
+    <script>
+        // Initialize Feather icons
+        feather.replace();
+
+        // Menu Toggle Logic (Mobile)
+        let isMenuOpen = false;
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const menuIcon = document.getElementById('menu-icon');
+            isMenuOpen = !isMenuOpen;
+            
+            if (isMenuOpen) {
+                sidebar.classList.remove('hidden');
+                sidebar.classList.add('block');
+                menuIcon.setAttribute('data-feather', 'x');
+            } else {
+                sidebar.classList.add('hidden');
+                sidebar.classList.remove('block');
+                menuIcon.setAttribute('data-feather', 'menu');
+            }
+            feather.replace(); // Re-render the icon
+        }
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target section
+            document.getElementById('section-' + tabId).classList.add('active');
+
+            // Reset all buttons styling
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.className = 'nav-btn w-full flex items-center px-4 py-3 rounded-lg transition-all duration-200 hover:bg-slate-800 hover:text-white';
+            });
+
+            // Apply active styling to the clicked button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = 'nav-btn w-full flex items-center px-4 py-3 rounded-lg transition-all duration-200 bg-blue-600 text-white shadow-lg translate-x-1';
+
+            // Close mobile menu if open
+            if (window.innerWidth < 1024 && isMenuOpen) {
+                toggleMenu();
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Image Fallback Logic
+        function showFallback(imgElement) {
+            imgElement.style.display = 'none';
+            const fallbackDiv = imgElement.nextElementSibling;
+            if(fallbackDiv) {
+                fallbackDiv.classList.remove('hidden');
+                fallbackDiv.classList.add('flex');
+            }
+        }
+    </script>
+</body>
+</html>
